@@ -112,6 +112,22 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .obs h2{font-size:38px;line-height:1.22;font-weight:600;margin:0 0 22px;white-space:pre-line}
 .obs p{font-size:15.5px;line-height:1.7;color:var(--ink2);margin:0}
 .obs p b{color:var(--ink)}
+.obart,.obn{display:none}
+:root[data-scheme=light] .obs{position:relative;padding:64px 28px 0;background:linear-gradient(180deg,var(--tint) 0%,var(--tint) 34%,#fff 72%)}
+:root[data-scheme=light] .obart{display:block;position:relative;height:210px;margin:0 -8px 18px}
+:root[data-scheme=light] .obn{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.04em;color:#111;background:#fff;border-radius:999px;padding:4px 10px;margin-bottom:14px;box-shadow:0 2px 8px rgba(16,24,40,.08)}
+:root[data-scheme=light] .obs h2{font-size:34px;font-weight:700;letter-spacing:-.02em;margin-bottom:14px}
+:root[data-scheme=light] .obs p{color:#555}
+.orb{position:absolute;display:grid;place-items:center;border-radius:50%;color:#111;font-weight:700;letter-spacing:.02em;box-shadow:0 18px 30px -10px rgba(16,24,40,.28),inset 0 -8px 16px rgba(0,0,0,.08),inset 0 6px 10px rgba(255,255,255,.55);animation:fl 5s ease-in-out infinite}
+.orb::after{content:"";position:absolute;top:12%;left:20%;width:30%;height:18%;border-radius:50%;background:rgba(255,255,255,.55);filter:blur(2px)}
+.o0{width:118px;height:118px;left:4%;top:36px;font-size:20px}
+.o1{width:92px;height:92px;left:40%;top:0;font-size:17px;animation-delay:-1.2s}
+.o2{width:104px;height:104px;right:4%;top:70px;font-size:18px;animation-delay:-2.4s}
+.o3{width:62px;height:62px;left:44%;top:128px;font-size:13px;animation-delay:-3.6s}
+@keyframes fl{50%{transform:translateY(-8px)}}
+:root[data-scheme=light] .dots i{background:#d4d4da}
+:root[data-scheme=light] .dots i.on{background:#111}
+:root[data-scheme=light] #obn{background:#111;color:#fff;border-color:#111;box-shadow:0 10px 24px -8px rgba(0,0,0,.35)}
 .obft{position:absolute;left:24px;right:24px;bottom:56px;display:grid;gap:26px}
 .dots{display:flex;gap:6px;justify-content:center}
 .dots i{width:7px;height:7px;border-radius:9px;background:var(--c3);transition:.25s}
@@ -171,11 +187,14 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .lbl{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;margin:22px 0 10px}
 .lbl svg{width:20px;height:20px}
 .ax{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.axc{background:var(--c1);border:1px solid var(--ln);border-radius:20px;padding:14px 12px 12px;text-align:left}
+.axc{background:linear-gradient(160deg,#1d1d20 0%,#111113 100%);border:1px solid rgba(255,255,255,.06);border-radius:22px;padding:16px 12px 14px;text-align:left;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 12px 24px -8px rgba(0,0,0,.6);transition:transform .15s}
+.axc:active{transform:scale(.98)}
+:root[data-scheme=light] .axc{background:linear-gradient(160deg,#fff 0%,#f3f3f7 100%);border-color:#ececf0;box-shadow:inset 0 1px 0 #fff,0 12px 24px -10px rgba(16,24,40,.16)}
 .axc h4{margin:0 0 12px;font-size:15px;font-weight:600}
 .pair{display:flex;justify-content:space-around}
 .pair div{text-align:center;font-size:11px;color:var(--mu)}
-.pair span{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--c3);font-size:24px;color:var(--ink);margin-top:4px}
+.pair span{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;margin-top:6px;font-size:24px;font-weight:600;color:#fff;background:radial-gradient(circle at 32% 26%,#46464b 0%,#26262a 55%,#18181b 100%);box-shadow:inset 0 1px 1px rgba(255,255,255,.18),inset 0 -4px 8px rgba(0,0,0,.5),0 8px 16px -4px rgba(0,0,0,.6);text-shadow:0 1px 2px rgba(0,0,0,.5)}
+:root[data-scheme=light] .pair span{color:#111;background:radial-gradient(circle at 32% 26%,#fff 0%,#f1f1f5 55%,#e1e1e8 100%);box-shadow:inset 0 1px 1px #fff,inset 0 -4px 8px rgba(16,24,40,.08),0 8px 14px -4px rgba(16,24,40,.22);text-shadow:none}
 .swipe{position:relative;height:60px;border-radius:999px;background:#fff;color:#111;text-transform:uppercase;display:grid;place-items:center;font-weight:600;letter-spacing:.02em;user-select:none;touch-action:none;overflow:hidden}
 .knob{position:absolute;left:6px;top:6px;width:48px;height:48px;border-radius:50%;background:#FFE27A;color:#111;display:grid;place-items:center;cursor:grab}
 :root[data-scheme=light] .swipe{box-shadow:inset 0 0 0 1px #e3e3e7,0 4px 14px rgba(0,0,0,.06)}
@@ -335,6 +354,7 @@ const PF={ISFJ:'f1',INFP:'f2',ENFP:'f3',ISFP:'f4',INTJ:'r2',INFJ:'r1',ENFJ:'f1',
 const DF={vp:'f1',pw:'f4',js:'f2',cs:'f3'};
 const live=(k,cls='')=>`<span class="fw ${cls}">${face(k)}<i class="live"></i></span>`;
 const face=(k,cls='')=>`<img class="face ${cls}" src="${FACE[k]}" alt="">`;
+const OBT=[['#FFF3C4',['INFJ','ENTP','ISFJ','ESTP']],['#EDE6FA',['ESTP','INFP','ENFJ','ISTJ']],['#FDE6EC',['ISTJ','ESFP','INTP','ENFP']],['#DFF4EC',['ENFP','ISTP','ESFJ','INTJ']]];
 const RANK=[['애정 표현력','Affection',['ENFJ','ESTP','INFP','ENTP','ESFP']],['19금력','Spiciness',['ESTP','ESFP','ENTP','ENTJ','ISFP']],['썸 추진력','Flirting drive',['ENTP','ENTJ','ENFJ','ESTP','ESFP']]];
 const GRP=[['NF','외교형','Diplomats',['선의의 옹호자 · 열정적인 중재자 · 재기발랄한 활동가','Advocate · Mediator · Campaigner'],['INFJ','INFP','ENFJ','ENFP'],'#F4B6C6'],['SJ','관리자형','Sentinels',['용감한 수호자 · 엄격한 관리자 · 사교적인 외교관','Defender · Executive · Consul'],['ESTJ','ESFJ','ISTJ','ISFJ'],'#BFE6D9'],['SP','탐험가형','Explorers',['만능 재주꾼 · 호기심 많은 예술가 · 모험을 즐기는 사업가','Virtuoso · Adventurer · Entrepreneur'],['ESTP','ESFP','ISTP','ISFP'],'#FFE27A'],['NT','분석가형','Analysts',['대담한 통솔자 · 논리적인 사색가 · 용의주도한 전략가','Commander · Logician · Architect'],['INTJ','INTP','ENTJ','ENTP'],'#D7C7EE']];
 const AX=[['EI','에너지 방향','Energy',['E','외향','Extravert'],['I','내향','Introvert'],['사람들과 어울리며 에너지를 얻는지, 혼자만의 시간에서 얻는지를 봐요.','Do you recharge around people or in time alone?']],['SN','인식 기능','Perceiving',['S','감각','Sensing'],['N','직관','Intuition'],['사실과 경험을 믿는지, 가능성과 의미를 보는지를 봐요.','Do you trust facts and experience, or possibilities and meaning?']],['TF','판단 기능','Judging',['T','사고','Thinking'],['F','감정','Feeling'],['논리와 원칙으로 결정하는지, 사람과 관계를 먼저 생각하는지를 봐요.','Do you decide by logic and principle, or by people and harmony?']],['JP','생활 양식','Lifestyle',['J','판단','Judging'],['P','인식','Perceiving'],['계획을 세워 움직이는지, 상황에 맞춰 유연하게 움직이는지를 봐요.','Do you prefer a plan, or keeping options open?']]];
@@ -354,8 +374,8 @@ en:{tag:'Personality type test',heroT:'Find your MBTI\nin 2 minutes',startTest:'
 const CHG={ko:['온보딩 → 로그인 순서로 변경, 건너뛰기·스와이프 추가','회원가입 화면 CTA 정리(“Creat” 오타, 로그인 버튼 중복 제거)','검사 결과 화면 신규 추가(원본에 없던 핵심 단계)','답하면 다음 문항으로 자동 스크롤, 진행률 실시간 표시','탭바 활성색 통일 + 라벨 추가','라벨 오류 수정: 탐험가형=SP, 분석가형=NT, 프로필 T/F, “내향향”, “4사지”','상황별 랭킹: 겹친 원 → 탭 + 순위 막대','설정에 언어(한/영) 전환 추가'],en:['Onboarding now comes before sign-in, with Skip and swipe','Sign-up screen CTAs fixed ("Creat" typo, duplicate Sign in removed)','New test result screen (missing in the original)','Auto-scroll to next question, live progress','Unified tab-bar active color, added labels','Label fixes: Explorers=SP, Analysts=NT, profile T/F, typos','Rankings: overlapping circles → tabs + ranked bars','Language switch (KO/EN) in Settings']};
 
 /* ---------- state ---------- */
-let S={lang:'en',mode:'light',stack:['splash'],ans:{},res:null,pct:null,saved:['a2','a3'],rk:0,chats:{},dmTab:1,q:''};
-try{const l=localStorage.getItem('mbti-lang3');if(l)S.lang=l;const m=localStorage.getItem('mbti-mode3');if(m)S.mode=m}catch(e){}
+let S={lang:'en',mode:'dark',stack:['splash'],ans:{},res:null,pct:null,saved:['a2','a3'],rk:0,chats:{},dmTab:1,q:''};
+try{const l=localStorage.getItem('mbti-lang3');if(l)S.lang=l;const m=localStorage.getItem('mbti-mode4');if(m)S.mode=m}catch(e){}
 const t=k=>T[S.lang][k];
 const L=a=>Array.isArray(a)?a[S.lang=='ko'?0:1]:a;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -372,7 +392,7 @@ const top=(title,opts={})=>`<div class="top">${opts.noBack?'':`<button class="ib
 const SCR={
 splash:()=>`<section class="scr splash notab" data-a="skipsplash"><div><div class="logo"><i>M</i><i>B</i><i>T</i><i>I</i></div><div class="sub">${t('tag')}</div></div></section>`,
 
-onboard:()=>`<section class="scr notab" style="padding:0;overflow:hidden"><button class="skip" data-go="landing">${t('skip')}</button><div class="ob" id="ob">${t('ob').map(o=>`<div class="obs"><h2>${o[0]}</h2><p>${o[1]}</p></div>`).join('')}</div><div class="obft"><div class="dots" id="dots">${t('ob').map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div><button class="btn" id="obn" data-a="obnext">${t('next')}</button></div></section>`,
+onboard:()=>`<section class="scr notab" style="padding:0;overflow:hidden"><button class="skip" data-go="landing">${t('skip')}</button><div class="ob" id="ob">${t('ob').map((o,i)=>`<div class="obs" style="--tint:${OBT[i][0]}"><div class="obart" aria-hidden="true">${OBT[i][1].map((k,j)=>`<span class="orb o${j}" style="background:${COL[k]}">${k}</span>`).join('')}</div><span class="obn">0${i+1} / 04</span><h2>${o[0]}</h2><p>${o[1]}</p></div>`).join('')}</div><div class="obft"><div class="dots" id="dots">${t('ob').map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div><button class="btn" id="obn" data-a="obnext">${t('next')}</button></div></section>`,
 
 landing:()=>`<section class="scr notab auth" style="padding-top:80px"><div style="text-align:center"><div class="logo"><i>M</i><i>B</i><i>T</i><i>I</i></div><div class="sub">${t('tag')}</div></div><div style="margin-top:auto"><p class="mu" style="margin:0 0 10px 16px;font-size:13.5px">${t('pls')}</p><button class="btn solid" data-go="login">${t('signin')}</button><button class="btn" style="margin-top:12px" data-go="signup">${t('create')}</button><div class="lang" style="gap:8px;flex-wrap:wrap">${langSeg()}${modeSeg()}</div></div><div class="foot" style="padding-top:28px"><span>MBTI성격유형테스트.app ©</span><button data-a="demo">${t('privacy')}</button></div></section>`,
 
@@ -502,7 +522,7 @@ function finish(){const miss=QS.findIndex((_,j)=>S.ans[j]==null);if(miss>-1){con
 
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a],[data-mode],[data-go],[data-tab],[data-type],[data-celeb],[data-hobby],[data-grp],[data-ax],[data-rk],[data-art],[data-chat],[data-lang],[data-q],[data-dm],[data-jump]');if(!b)return;const d=b.dataset;
- if(d.mode){S.mode=d.mode;try{localStorage.setItem('mbti-mode3',S.mode)}catch(_){};render();return}
+ if(d.mode){S.mode=d.mode;try{localStorage.setItem('mbti-mode4',S.mode)}catch(_){};render();return}
  if(d.lang){S.lang=d.lang;try{localStorage.setItem('mbti-lang3',S.lang)}catch(_){};const sh=$('#sheetwrap').innerHTML;$('#sheetwrap').innerHTML='';render();if(sh&&/qr/.test(sh))qrSheet();return}
  if(d.jump){$('#sheetwrap').innerHTML='';if(d.jump=='test'){S.stack=['home'];startTest();return}S.stack=TABSCR.includes(d.jump)||['onboard','landing'].includes(d.jump)?[d.jump]:[d.jump=='msgs'?'comm':'settings',d.jump];render();return}
  if(d.q!=null){answer(+d.q,+d.v);return}
